@@ -7,50 +7,56 @@
 
 import SwiftUI
 
-/**
- Xcode Usefull Command
+/*
+ This one is a View Protocol called as Content View.
+ When we have View protocol, we have to a variable
+ called body and it should be View protocol as well.
+ 
+ Useful Keyboard Shortcut :
  CMD + Option + Enter = toggle the preview/canvas
  CMD + Option + P = Refresh the preview
  CMD + Shift + L = Open library
  CTRL + M = Format to multiple lines
  CMD + Shift + 1 = To open Xcode create project window
- */
-
-/**
-    ContentView will conform View portocol. A protocol will have some requirement,
-    for this View protocl we have to define a variable called body  that will behave as View component
- */
-struct ContentView: View {
-    // This one required because we use View protocol
+*/
+struct ContentView: View { // This one ContentView as View Protocol
+    // We should have this variable, body as View protocol requirement
     var body: some View {
-        // To define layout that usually used for background color
-        // It will make an effect like position absolute in CSS, but it's just a Stack than usually used for showing background color
+        /*
+            This one VStack for layouting.
+            We do have VStack, HStack and ZStack.
+         
+            VStack = The content items will be vertical
+            HStack = The content items will be horizontal
+            ZStack = The content will be overlap,this one usually use to define background color
+        */
         ZStack {
-            // Background Color
-            // Color.blue.opacity(0.4).ignoresSafeArea()
+            // Define background color
+            /*Color
+                .blue
+                .ignoresSafeArea()*/ // to make the background is full screen
             
-            // Linear Gradient as background
+            
+            // Define Linear Gradient
             LinearGradient(
                 colors: [
                     Color.blue,
-                    Color.cyan.opacity(
-                        0.5
-                    ),
+                    Color.cyan.opacity(0.5),
                     Color.indigo
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
-            ).ignoresSafeArea() // to make the ZStack take entire screen from status bar to the very bottom on screen
+            ).ignoresSafeArea()
             
-            // to define Vertical layout, we do have HStack too for horizontal layout
             VStack {
-                Image(systemName: "person.fill")
-                    .imageScale(.large) // this one called as modifier
-                    .foregroundStyle(.yellow) // modifier to change image color
-                Text("こんばんは, Xcode!")
-                    .font(.largeTitle) // modifier to set font size
-                    .fontWeight(.thin) // modifier to set font weight
-                    .foregroundStyle(.white) // modifier to change text color
+                // Image is a View
+                Image(systemName: "person.fill") // person.fill is SF Symbols we can get it from Library using command CMD + Shift + L
+                    .imageScale(.large) // this one called modifier
+                    .foregroundStyle(.yellow)
+                // Image is a View
+                Text("Hello, 世界!")
+                    .font(.largeTitle) // this one called modifier to set font size
+                    .fontWeight(.thin) // this on called modifier to set font weight
             }
             .padding()
         }
