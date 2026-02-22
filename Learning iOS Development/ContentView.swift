@@ -7,6 +7,21 @@
 
 import SwiftUI
 
+/**
+ 
+ Useful Command
+ CMD + Shift + Y = to toggle the console
+ CMD + 0 = to toggle Apple Intelegence
+ CMD + 1 = to toggle project sidebar
+ 
+ CMD + B = to build app withoutn running it
+ CMD + R = to run app
+ CMD + Shift + K = to clean build folder if your code is well but the there is an error
+ CMD + Shift + A = to toggle dark/light mode
+ CMD + N = to create new file
+ 
+ */
+
 struct ContentView: View {
     var body: some View {
         ZStack {
